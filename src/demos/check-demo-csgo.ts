@@ -223,8 +223,9 @@ if (verbose) {
   for (const s of misses.sort((a, b) => b.error - a.error).slice(0, 25)) {
     console.log(
       `  ${label(s).padEnd(30)} tickbase ${s.to.tickbase} +${s.ticks} shots ${s.shots} index ${s.to.recoilIndex}` +
-        ` entries ${s.entryIndexes} at ${s.shotTicks}  err ${s.error.toFixed(4)}` +
-        `  from ${s.from.punch},${s.from.velocity} to ${s.to.punch},${s.to.velocity}`,
+        ` entries ${s.entryIndexes?.join(',')} at ${s.shotTicks?.join(',')}  err ${s.error.toFixed(4)}` +
+        `  from ${s.from.punch.join(',')},${s.from.velocity.join(',')}` +
+        ` to ${s.to.punch.join(',')},${s.to.velocity.join(',')}`,
     );
   }
 }

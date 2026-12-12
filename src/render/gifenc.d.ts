@@ -20,9 +20,9 @@ declare module 'gifenc' {
   }
 
   const gifenc: {
-    GIFEncoder(options?: { auto?: boolean; initialCapacity?: number }): Encoder;
-    quantize(rgba: Uint8Array | Uint8ClampedArray, maxColors: number, options?: object): Palette;
-    applyPalette(rgba: Uint8Array | Uint8ClampedArray, palette: Palette, format?: string): Uint8Array;
+    GIFEncoder: (options?: { auto?: boolean; initialCapacity?: number }) => Encoder;
+    quantize: (rgba: Uint8Array | Uint8ClampedArray, maxColors: number, options?: object) => Palette;
+    applyPalette: (rgba: Uint8Array | Uint8ClampedArray, palette: Palette, format?: string) => Uint8Array;
   };
 
   export default gifenc;
