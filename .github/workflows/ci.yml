@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: voidzero-dev/setup-vp@v1.22.1
+        with:
+          cache: true
+
+      - name: Check formatting, lint and types
+        run: vp run check
+
+      - name: Build the npm package
+        run: vp run build
+
+  # Fails when actions.lock is out of sync with the workflows. Run `gh actions-lock` after changing a `uses:`.
+  verify-lockfile:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/gh-actions-lock@verify/v0.5.1

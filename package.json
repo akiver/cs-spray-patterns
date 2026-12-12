@@ -1,0 +1,62 @@
+{
+  "name": "@akiver/cs-spray-patterns",
+  "version": "1.0.0",
+  "description": "Spray patterns and recoil model of CS2 and CS:GO weapons",
+  "author": "AkiVer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akiver/cs-spray-patterns.git"
+  },
+  "keywords": [
+    "counter-strike",
+    "cs2",
+    "csgo",
+    "recoil",
+    "spray-pattern"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "prepublishOnly": "vp pack",
+    "prepare": "vp config --no-agent",
+    "generate:gifs": "vp run generate:gifs:cs2 && vp run generate:gifs:csgo",
+    "generate:gifs:cs2": "node src/render/generate.ts cs2",
+    "generate:gifs:csgo": "node src/render/generate.ts csgo",
+    "format": "vp fmt .",
+    "format:check": "vp fmt --check .",
+    "lint": "vp lint",
+    "check": "vp check",
+    "update:game-data": "node src/game-data/extract-params.ts && vp run generate:gifs:cs2",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@types/node": "26.6.11",
+    "gifenc": "1.0.3",
+    "typescript": "7.0.2",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.14.0",
+      "onFail": "download"
+    }
+  }
+}
